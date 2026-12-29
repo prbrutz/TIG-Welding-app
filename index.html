@@ -27,16 +27,17 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Saira:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- media="print" until it arrives, so a slow font server can never hold up the page -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Saira:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
 <style>
   :root{
     --bg:#100d0b;--panel:#1a1512;--panel2:#221a15;--raised:#251c16;
-    --border:#33281f;--border-bright:#4a3829;--text:#f3ebe2;--muted:#a08e7e;--muted2:#6f6055;
+    --border:#33281f;--border-bright:#4a3829;--text:#f3ebe2;--muted:#a08e7e;--muted2:#978575;
     --gold:#f5b43d;--gold-bright:#ffc960;--amber:#ff8a1f;--ember:#ff6a3d;--hot:#ff4f2b;
     --violet:#b07bff;--blue:#46a6ff;--teal:#25d6c0;
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
   body{background:var(--bg);color:var(--text);font-family:'Saira',sans-serif;font-weight:300;
     line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;}
   body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
@@ -49,20 +50,20 @@
   .wrap{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:0 1.2rem;}
 
   a{color:inherit;text-decoration:none;}
-  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:.69rem;letter-spacing:.24em;text-transform:uppercase;
     color:var(--gold);display:inline-flex;align-items:center;gap:.6rem;}
   .eyebrow::before{content:'';width:22px;height:1px;background:var(--gold);display:inline-block;}
 
   /* NAV */
   nav{position:relative;z-index:3;}
   .nav-in{max-width:1000px;margin:0 auto;padding:1.3rem 1.2rem;display:flex;align-items:center;justify-content:space-between;}
-  .brand{display:flex;align-items:center;gap:.6rem;font-family:'JetBrains Mono',monospace;font-size:.66rem;
-    letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);}
+  .brand{display:flex;align-items:center;gap:.6rem;font-family:'JetBrains Mono',monospace;font-size:.69rem;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);}
   .brand .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);
     animation:blink 1.8s ease-in-out infinite;}
   @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
-  .nav-launch{font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--gold);border:1px solid var(--border-bright);border-radius:7px;padding:.5rem .85rem;transition:all .2s;}
+  .nav-launch{font-family:'JetBrains Mono',monospace;font-size:.69rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--gold);border:1px solid var(--border-bright);border-radius:7px;padding:.7rem .85rem;white-space:nowrap;transition:all .2s;}
   .nav-launch:hover{border-color:var(--gold);background:rgba(245,180,61,.08);}
 
   /* HERO */
@@ -89,13 +90,13 @@
   /* SCOPE (signature) */
   .scope-card{margin-top:2.6rem;border:1px solid var(--border-bright);border-radius:16px;overflow:hidden;position:relative;
     background:radial-gradient(120% 130% at 50% 0%, rgba(255,79,43,.07), transparent 55%), linear-gradient(180deg,var(--panel2),var(--panel));}
-  .scope-bar{display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.1rem;border-bottom:1px solid var(--border);
-    font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);}
+  .scope-bar{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.85rem 1.1rem;border-bottom:1px solid var(--border);
+    font-family:'JetBrains Mono',monospace;font-size:.69rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted2);}
   .scope-bar .mode{color:var(--gold);}
   .scope-frame{position:relative;background:#0c0907;}
   .scope-frame canvas{display:block;width:100%;height:200px;}
   .scope-legend{display:flex;gap:1.3rem;padding:.7rem 1.1rem;border-top:1px solid var(--border);flex-wrap:wrap;
-    font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+    font-family:'JetBrains Mono',monospace;font-size:.69rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
   .scope-legend span{display:inline-flex;align-items:center;gap:.4rem;}
   .swatch{width:14px;height:3px;border-radius:2px;display:inline-block;}
 
@@ -132,7 +133,7 @@
   .chip:hover{border-color:var(--gold);color:var(--gold-bright);}
   .range{border:1px solid var(--border);border-radius:13px;padding:1.4rem;background:linear-gradient(180deg,var(--panel2),var(--panel));}
   .range .big{font-family:'Anton',sans-serif;font-size:2.4rem;line-height:1;color:var(--gold-bright);letter-spacing:.01em;}
-  .range .lab{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);margin-bottom:.5rem;}
+  .range .lab{font-family:'JetBrains Mono',monospace;font-size:.69rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);margin-bottom:.5rem;}
   .range hr{border:0;border-top:1px solid var(--border);margin:1.1rem 0;}
   .range p{font-size:.86rem;color:var(--muted);}
 
@@ -171,7 +172,7 @@
   .disclaimer{font-size:.88rem;color:var(--muted);max-width:70ch;line-height:1.6;}
   .disclaimer b{color:var(--text);font-weight:600;}
   .foot-meta{margin-top:1.3rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;
-    font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2);}
+    font-family:'JetBrains Mono',monospace;font-size:.69rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2);}
 
   /* reveal */
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
@@ -308,8 +309,8 @@
       <h2>Open it in your browser</h2>
       <p>No install, no account to use the tool. Add it to your phone and it runs full-screen, remembers your saved setups, and works right at the bench.</p>
       <div class="steps">
-        <div class="step"><span class="n">01</span><span class="t"><b>Launch the console</b> &mdash; it opens straight in your browser, nothing to install.</span></div>
-        <div class="step"><span class="n">02</span><span class="t"><b>Launch the console first</b>, then install from that page &mdash; iPhone: <b>Share</b> &rarr; <b>Add to Home Screen</b>; Android: menu &rarr; <b>Install app</b>. It then opens like an app, works offline, and remembers your setups.</span></div>
+        <div class="step"><span class="n">01</span><span class="t"><b>Launch the console.</b> It opens straight in your browser, and you can use it right there.</span></div>
+        <div class="step"><span class="n">02</span><span class="t"><b>Keep it on your phone.</b> With the console open, on iPhone tap <b>Share</b> &rarr; <b>Add to Home Screen</b> (no Share button? tap <b>&bull;&bull;&bull;</b> first). On Android tap the menu &rarr; <b>Install app</b>. It then opens like an app, works offline, and remembers your setups.</span></div>
       </div>
       <a class="btn btn-primary" href="app.html">Launch the console ▸</a>
     </div>
@@ -321,7 +322,7 @@
   <div class="foot-in">
     <p class="disclaimer"><b>A starting-point reference.</b> The numbers get you in the right range fast, but they are not a substitute for your machine's own parameter chart, a qualified Welding Procedure Specification, or the material certs for your job. Always verify, and run a test coupon when it matters.</p>
     <div class="foot-meta">
-      <span>TIG Console · v2.0</span>
+      <span>TIG Console · v2.5</span>
       <span>GTAW parameter reference</span>
     </div>
   </div>
@@ -333,9 +334,7 @@ var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: re
 
 /* offline service worker */
 if("serviceWorker" in navigator){
-  window.addEventListener("load",function(){
-    navigator.serviceWorker.register("sw.js").catch(function(){});
-  });
+  navigator.serviceWorker.register("sw.js").catch(function(){});
 }
 
 /* scroll reveal */
@@ -356,7 +355,7 @@ if("serviceWorker" in navigator){
   var phase=0, last=0, raf=null;
 
   function fit(){ var dpr=window.devicePixelRatio||1; var w=cv.clientWidth,h=cv.clientHeight;
-    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr); ctx.setTransform(dpr,0,0,dpr,0,0); }
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr); ctx.setTransform(dpr,0,0,dpr,0,0); draw(); }
 
   function curAt(t){ var p=1/FREQ; var ph=((t%p)+p)%p; return ph < p*PEAKFRAC ? PEAK : BG; }
 
@@ -382,23 +381,26 @@ if("serviceWorker" in navigator){
     s.addColorStop(0,"#46a6ff");s.addColorStop(0.5,"#f5b43d");s.addColorStop(1,"#ff4f2b");
     ctx.strokeStyle=s; ctx.lineWidth=2.4; ctx.lineJoin="round";
     ctx.shadowColor="rgba(255,138,31,.5)"; ctx.shadowBlur=9; ctx.stroke(); ctx.shadowBlur=0;
-    ctx.font="9px 'JetBrains Mono',monospace"; ctx.textBaseline="middle"; ctx.textAlign="left";
+    ctx.font="500 11px 'JetBrains Mono',monospace"; ctx.textBaseline="middle"; ctx.textAlign="left";
     function ref(v,c,lab,dash){var yy=yOf(v);ctx.setLineDash(dash||[]);ctx.strokeStyle=c;ctx.globalAlpha=.55;ctx.lineWidth=1;
-      ctx.beginPath();ctx.moveTo(x0,yy);ctx.lineTo(x1,yy);ctx.stroke();ctx.globalAlpha=1;ctx.setLineDash([]);ctx.fillStyle=c;ctx.fillText(lab,x0+4,yy-7);}
-    ref(PEAK,"rgba(255,79,43,.85)","PEAK "+PEAK+"A",[]);
-    ref(BG,"rgba(70,166,255,.85)","BG "+BG+"A",[]);
+      ctx.beginPath();ctx.moveTo(x0,yy);ctx.lineTo(x1,yy);ctx.stroke();ctx.globalAlpha=1;ctx.setLineDash([]);var tw=ctx.measureText(lab).width;
+      ctx.fillStyle="rgba(12,9,7,.80)";ctx.fillRect(x0+2,yy-18,tw+8,15);ctx.fillStyle=c;ctx.fillText(lab,x0+6,yy-10);}
+    ref(PEAK,"#ff7a5c","PEAK "+PEAK+" A",[]);
+    ref(BG,"#6bb8ff","BG "+BG+" A",[]);
     var avg=PEAK*PEAKFRAC+BG*(1-PEAKFRAC);
-    ref(avg,"rgba(245,180,61,.9)","AVG "+Math.round(avg)+"A",[5,4]);
+    ref(avg,"#f5b43d","AVG "+Math.round(avg)+" A",[5,4]);
   }
 
   fit();
   if(reduce){ draw(); }
   else {
-    last=performance.now();
-    var loop=function(now){ var dt=Math.min(0.05,(now-last)/1000); last=now; phase+=dt; draw(); raf=requestAnimationFrame(loop); };
-    raf=requestAnimationFrame(loop);
+    var loop=function(now){ var dt=Math.max(0,Math.min(0.05,(now-last)/1000)); last=now; phase+=dt; draw(); raf=requestAnimationFrame(loop); };
+    var run=function(on){ if(on&&!raf){ last=performance.now(); raf=requestAnimationFrame(loop); } else if(!on&&raf){ cancelAnimationFrame(raf); raf=null; } };
+    if('IntersectionObserver' in window) new IntersectionObserver(function(en){ run(en[en.length-1].isIntersecting); }).observe(cv);
+    else run(true);
   }
   window.addEventListener('resize', fit);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(draw);
 })();
 </script>
 </body>
